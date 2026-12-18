@@ -1,0 +1,138 @@
+/* TBAH site: header, footer, typography and Elementor section helpers.
+   Colours come from the variables in tbah.css (logo black + logo green). */
+
+:root {
+	--tbah-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--tbah-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+	--tbah-wrap: 1180px; /* 1140px content + 2x20px padding = Elementor boxed width */
+	--tbah-soft: #f3f6f1;
+}
+
+body { font-family: var(--tbah-font); color: var(--tbah-text); font-size: 16px; line-height: 1.65; background: #fff; }
+h1, h2, h3, h4, .elementor-heading-title { font-family: var(--tbah-serif); color: var(--tbah-primary); line-height: 1.2 !important; }
+a { color: var(--tbah-accent); }
+a:hover { color: var(--tbah-accent-dark); }
+img { max-width: 100%; height: auto; }
+
+.tbah-wrap { max-width: var(--tbah-wrap); margin: 0 auto; padding: 0 20px; }
+.tbah-icon { vertical-align: -3px; flex: none; }
+.tbah-skip { position: absolute; left: -9999px; }
+.tbah-skip:focus { left: 12px; top: 12px; z-index: 1000; background: #fff; padding: 8px 12px; }
+
+/* ---------- Top bar ---------- */
+.tbah-topbar { background: var(--tbah-primary); color: #d9e0d6; font-size: 13px; }
+.tbah-topbar__inner { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 40px; flex-wrap: wrap; }
+.tbah-topbar__links { display: flex; gap: 20px; flex-wrap: wrap; }
+.tbah-topbar a { color: #fff; text-decoration: none; }
+.tbah-topbar a:hover { color: #9fd18a; }
+@media (max-width: 720px) { .tbah-topbar__item { display: none; } .tbah-topbar__inner { justify-content: center; } }
+
+/* ---------- Header ---------- */
+.tbah-header { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid var(--tbah-line); transition: box-shadow .2s; }
+.admin-bar .tbah-header { top: 32px; }
+.tbah-header.is-scrolled { box-shadow: 0 4px 18px rgba(0, 0, 0, .08); }
+.tbah-header__inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 84px; }
+.tbah-logo { display: block; flex: none; text-decoration: none; }
+.tbah-logo__img { display: block; height: 58px; width: auto; }
+.tbah-logo__text { font-family: var(--tbah-serif); font-size: 1.3rem; color: var(--tbah-primary); font-weight: 700; }
+
+.tbah-menu { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 4px; }
+.tbah-menu li { position: relative; list-style: none; }
+.tbah-menu a { display: block; padding: 10px 14px; color: var(--tbah-primary); font-weight: 600; font-size: 15px; text-decoration: none; border-radius: 6px; }
+.tbah-menu > li > a:hover, .tbah-menu > li.current-menu-item > a, .tbah-menu > li.current-menu-ancestor > a { color: var(--tbah-accent); }
+.tbah-menu > li.menu-item-has-children > a::after { content: ""; display: inline-block; margin-left: 6px; width: 6px; height: 6px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); }
+.tbah-menu .sub-menu { list-style: none; margin: 0; padding: 8px; position: absolute; top: 100%; left: 0; min-width: 230px; background: #fff; border: 1px solid var(--tbah-line); border-top: 3px solid var(--tbah-accent); border-radius: 0 0 8px 8px; box-shadow: 0 12px 28px rgba(0, 0, 0, .10); opacity: 0; visibility: hidden; transform: translateY(6px); transition: .15s ease; }
+.tbah-menu li:hover > .sub-menu, .tbah-menu li:focus-within > .sub-menu { opacity: 1; visibility: visible; transform: none; }
+.tbah-menu .sub-menu a { font-weight: 500; padding: 9px 12px; }
+.tbah-menu .sub-menu a:hover { background: var(--tbah-soft); color: var(--tbah-accent-dark); }
+
+.tbah-nav-toggle { display: none; align-items: center; gap: 8px; background: var(--tbah-primary); color: #fff; border: 0; border-radius: 8px; padding: 10px 14px; font: 600 14px var(--tbah-font); cursor: pointer; }
+.tbah-nav-toggle .tbah-icon { width: 20px; height: 20px; }
+
+@media (max-width: 960px) {
+	.tbah-header__inner { min-height: 70px; flex-wrap: wrap; }
+	.tbah-logo__img { height: 46px; }
+	.tbah-nav-toggle { display: inline-flex; }
+	.tbah-nav { display: none; width: 100%; padding-bottom: 12px; }
+	.tbah-nav.is-open { display: block; }
+	.tbah-menu { flex-direction: column; align-items: stretch; }
+	.tbah-menu a { padding: 12px 8px; border-bottom: 1px solid var(--tbah-line); border-radius: 0; }
+	.tbah-menu .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; display: none; box-shadow: none; border: 0; padding: 0 0 0 16px; }
+	.tbah-menu li.is-open > .sub-menu { display: block; }
+}
+
+/* ---------- Footer ---------- */
+.tbah-footer { background: #121412; color: #c7cec4; margin-top: 0; font-size: 15px; }
+.tbah-footer__grid { display: grid; grid-template-columns: 1.6fr 1fr 1.2fr; gap: 48px; padding-top: 64px; padding-bottom: 48px; }
+@media (max-width: 860px) { .tbah-footer__grid { grid-template-columns: 1fr; gap: 32px; } }
+.tbah-footer-logo { display: inline-block; background: #fff; border-radius: 10px; padding: 10px 14px; margin-bottom: 16px; }
+.tbah-footer-logo__img { display: block; height: 52px; width: auto; }
+.tbah-footer__title { font-family: var(--tbah-font); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #fff; margin: 0 0 16px; }
+.tbah-footer a { color: #e6ece3; text-decoration: none; }
+.tbah-footer a:hover { color: #9fd18a; }
+.tbah-footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tbah-footer__contact { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.tbah-footer__contact li { display: flex; gap: 10px; align-items: flex-start; }
+.tbah-footer__contact .tbah-icon { margin-top: 5px; color: #7fbf63; }
+.tbah-social { display: flex; gap: 10px; margin-top: 16px; }
+.tbah-social a { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 50%; background: rgba(255, 255, 255, .08); }
+.tbah-social a:hover { background: var(--tbah-accent); color: #fff; }
+.tbah-footer__bottom { border-top: 1px solid rgba(255, 255, 255, .1); padding: 18px 0; font-size: 13px; color: #8f978c; }
+
+/* ---------- Elementor section helpers (add these as CSS Classes in Elementor > Advanced) ---------- */
+.tbah-eyebrow .elementor-heading-title, .tbah-eyebrow { font-family: var(--tbah-font) !important; font-size: 13px !important; font-weight: 700 !important; letter-spacing: .16em; text-transform: uppercase; color: var(--tbah-accent) !important; }
+.tbah-title .elementor-heading-title { font-size: clamp(1.8rem, 3.2vw, 2.6rem); font-weight: 700; }
+.tbah-lead { font-size: 1.1rem; color: var(--tbah-muted); max-width: 720px !important; }
+.tbah-center.tbah-lead { margin-left: auto; margin-right: auto; }
+.tbah-rule::after { content: ""; display: block; width: 64px; height: 3px; margin-top: 14px; background: linear-gradient(90deg, var(--tbah-accent-dark), #6db54a); border-radius: 2px; }
+.tbah-center .elementor-heading-title, .tbah-center { text-align: center; }
+.tbah-center.tbah-rule::after { margin-left: auto; margin-right: auto; }
+
+/* Hero */
+.tbah-hero { color: #fff; }
+.tbah-hero .elementor-heading-title { color: #fff !important; }
+.tbah-hero h1.elementor-heading-title { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 700; max-width: 820px; }
+.tbah-hero .tbah-eyebrow .elementor-heading-title { color: #a8dc8f !important; }
+.tbah-hero .tbah-lead { color: rgba(255, 255, 255, .88); font-size: 1.2rem; }
+
+/* Inner page banner */
+.tbah-page-hero h1.elementor-heading-title { color: #fff !important; font-size: clamp(2rem, 4vw, 3rem); }
+.tbah-page-hero .tbah-lead { color: rgba(255, 255, 255, .85); }
+.tbah-page-hero .tbah-eyebrow .elementor-heading-title { color: #a8dc8f !important; }
+
+/* Buttons */
+.tbah-btn .elementor-button { background: var(--tbah-accent) !important; color: #fff !important; font: 600 15px var(--tbah-font) !important; padding: 15px 28px !important; border-radius: 8px !important; border: 2px solid var(--tbah-accent) !important; transition: .2s; }
+.tbah-btn .elementor-button:hover { background: var(--tbah-accent-dark) !important; border-color: var(--tbah-accent-dark) !important; }
+.tbah-btn--ghost .elementor-button { background: transparent !important; border-color: rgba(255, 255, 255, .8) !important; }
+.tbah-btn--ghost .elementor-button:hover { background: #fff !important; color: var(--tbah-primary) !important; border-color: #fff !important; }
+.tbah-btn--dark .elementor-button { background: var(--tbah-primary) !important; border-color: var(--tbah-primary) !important; }
+
+/* Stats strip */
+.tbah-stat { text-align: center; padding: 8px 12px; }
+.tbah-stat .elementor-heading-title { font-size: 2rem; color: var(--tbah-accent) !important; }
+.tbah-stat p { margin: 4px 0 0; color: var(--tbah-muted); font-size: .95rem; }
+
+/* Rounded photo */
+.tbah-photo img { border-radius: 14px; box-shadow: 0 18px 40px rgba(0, 0, 0, .14); width: 100%; object-fit: cover; }
+
+/* Info cards (contact page, about values) */
+.tbah-info { background: #fff; border: 1px solid var(--tbah-line); border-radius: 12px; padding: 26px !important; }
+.tbah-info .elementor-heading-title { font-size: 1.15rem; }
+.tbah-info p:last-child { margin-bottom: 0; }
+
+/* Dark call-to-action band */
+.tbah-cta .elementor-heading-title { color: #fff !important; }
+.tbah-cta .tbah-lead { color: rgba(255, 255, 255, .8); }
+
+/* Content still to be supplied by TBAH: clearly marked, easy to find */
+.tbah-placeholder { border: 2px dashed #d6b54a; background: #fffbea; border-radius: 10px; padding: 18px 20px; color: #6b5a12; }
+.tbah-placeholder p:last-child { margin-bottom: 0; }
+
+/* Text-editor widget spacing */
+.elementor-widget-text-editor p:last-child { margin-bottom: 0; }
+.tbah-list ul { padding-left: 1.2em; }
+.tbah-list li { margin-bottom: 6px; }
+
+/* Single posts and events (theme templates) */
+.single .site-main, .archive .site-main, .blog .site-main { max-width: 860px; margin: 48px auto; padding: 0 20px; }
+.single .entry-title, .archive .page-title { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
