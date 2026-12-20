@@ -301,7 +301,8 @@ html.tbah-first body::before { content: ""; position: fixed; z-index: 9999; top:
 .tbah-placeholder p:last-child { margin-bottom: 0; }
 
 .elementor-widget-text-editor p:last-child { margin-bottom: 0; }
-.tbah-list ul { padding-left: 1.2em; }
+.tbah-list ul, .tbah-list ol { padding-left: 1.3em; }
+.tbah-list ol li::marker { color: var(--tbah-green-dark); font-weight: 600; }
 .tbah-list li { margin-bottom: 6px; }
 
 /* Contact details */
